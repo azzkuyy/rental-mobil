@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="stats">
+  <div class="card"><span>Total mobil</span><b>{{ total }}</b></div>
+  <div class="card"><span>Tersedia</span><b>{{ counts.get('tersedia', 0) }}</b></div>
+  <div class="card"><span>Disewa</span><b>{{ counts.get('disewa', 0) }}</b></div>
+  <div class="card"><span>Servis</span><b>{{ counts.get('servis', 0) }}</b></div>
+</div>
+<p>{% if g.user.role == 'admin' %}Anda dapat mengelola data mobil dan transaksi sewa.
+{% else %}Akun Anda hanya dapat melihat data mobil.{% endif %}</p>
+{% endblock %}

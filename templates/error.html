@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card login">
+  <h1>{{ error.code }} {{ 'ACCESS DENIED' if error.code == 403 else error.name }}</h1>
+  <p>{% if error.code == 403 %}Anda tidak memiliki hak akses ke halaman ini.{% else %}{{ error.description }}{% endif %}</p>
+  <a href="{{ url_for('dashboard') }}">Kembali</a>
+</section>
+{% endblock %}

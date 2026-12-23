@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Rental Mobil{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if g.user %}
+<nav>
+  <strong>Rental Mobil</strong>
+  <a href="{{ url_for('dashboard') }}">Dashboard</a>
+  <a href="{{ url_for('cars') }}">Mobil</a>
+  {% if g.user.role == 'admin' %}
+    <a href="{{ url_for('rentals') }}">Transaksi Sewa</a>
+    <a href="{{ url_for('admin') }}">Admin</a>
+  {% endif %}
+  <span class="who">{{ g.user.username }} ({{ g.user.role|upper }})</span>
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="ghost">Keluar</button>
+  </form>
+</nav>
+{% endif %}
+<main>
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="flash {{ category }}">{{ message }}</p>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

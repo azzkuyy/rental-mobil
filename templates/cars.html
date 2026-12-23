@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Daftar Mobil</h1>
+<div class="toolbar">
+  <form method="get" class="inline">
+    <input name="q" value="{{ q }}" placeholder="Cari merek, model, plat" maxlength="60">
+    <button>Cari</button>
+  </form>
+  {% if g.user.role == 'admin' %}<a class="button" href="{{ url_for('car_new') }}">+ Tambah Mobil</a>{% endif %}
+</div>
+<div class="table"><table>
+  <tr><th>No. Polisi</th><th>Merek</th><th>Model</th><th>Tahun</th><th>Tarif/hari</th><th>Status</th>
+      {% if g.user.role == 'admin' %}<th>Aksi</th>{% endif %}</tr>
+  {% for car in cars %}
+  <tr>
+    <td>{{ car.plate }}</td><td>{{ car.brand }}</td><td>{{ car.model }}</td>
+    <td>{{ car.year }}</td><td>{{ car.daily_rate|rupiah }}</td>
+    <td><span class="badge {{ car.status }}">{{ car.status }}</span></td>
+    {% if g.user.role == 'admin' %}
+    <td class="actions">
+      <a href="{{ url_for('car_edit', car_id=car.id) }}">Ubah</a>
+      <form method="post" action="{{ url_for('car_delete', car_id=car.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="danger">Hapus</button>
+      </form>
+    </td>
+    {% endif %}
+  </tr>
+  {% else %}
+  <tr><td colspan="7">Tidak ada data.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

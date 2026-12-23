@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f5f8; color: #1c2430; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: .7rem 1.5rem; background: #14324f; color: #fff; }
+nav a { color: #fff; text-decoration: none; }
+nav .who { margin-left: auto; font-size: .9rem; }
+main { max-width: 1000px; margin: 0 auto; padding: 1.5rem; }
+.card { background: #fff; border-radius: 10px; padding: 1.2rem; box-shadow: 0 1px 4px #0001; margin-bottom: 1rem; }
+.login { max-width: 360px; margin: 8vh auto; }
+.narrow { max-width: 420px; }
+label { display: block; margin-bottom: .7rem; font-size: .9rem; }
+input, select { display: block; width: 100%; padding: .5rem; margin-top: .2rem; border: 1px solid #c5ccd6; border-radius: 6px; font: inherit; }
+button, .button { background: #1668b3; color: #fff; border: 0; border-radius: 6px; padding: .5rem 1rem; font: inherit; cursor: pointer; text-decoration: none; }
+button.danger { background: #b3261e; }
+button.ghost { background: transparent; border: 1px solid #fff8; }
+button:disabled { background: #999; cursor: default; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+.stats b { display: block; font-size: 2rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .5rem 1rem; align-items: end; }
+.grid button { margin-bottom: .7rem; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; margin-bottom: 1rem; }
+.inline { display: flex; gap: .5rem; }
+.inline input { margin: 0; }
+.table { overflow-x: auto; background: #fff; border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid #e5e9ef; }
+.actions { display: flex; gap: .7rem; align-items: center; }
+.badge { padding: .15rem .6rem; border-radius: 99px; background: #e5e9ef; }
+.badge.tersedia, .badge.selesai { background: #d6f0dc; }
+.badge.disewa, .badge.aktif { background: #fdecc8; }
+.flash { padding: .7rem 1rem; border-radius: 6px; }
+.flash.ok { background: #d6f0dc; }
+.flash.error { background: #f9d7d5; }

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Login - Rental Mobil{% endblock %}
+{% block content %}
+<section class="card login">
+  <h1>Rental Mobil</h1>
+  <p>Silakan login untuk melanjutkan.</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username <input name="username" maxlength="60" required autofocus autocomplete="username"></label>
+    <label>Password <input name="password" type="password" maxlength="200" required autocomplete="current-password"></label>
+    <button>Masuk</button>
+  </form>
+</section>
+{% endblock %}

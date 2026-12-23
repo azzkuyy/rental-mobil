@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Transaksi Sewa</h1>
+<form method="post" action="{{ url_for('rental_new') }}" class="card grid">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Mobil
+    <select name="car_id" required>
+      {% for c in cars %}<option value="{{ c.id }}">{{ c.brand }} {{ c.model }} - {{ c.plate }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Nama pelanggan <input name="customer_name" maxlength="60" required></label>
+  <label>No. telepon <input name="customer_phone" maxlength="20" required></label>
+  <label>Tanggal mulai <input name="start_date" type="date" value="{{ today }}" required></label>
+  <label>Lama (hari) <input name="days" type="number" min="1" max="90" value="1" required></label>
+  <button {% if not cars %}disabled{% endif %}>Buat Transaksi</button>
+</form>
+<div class="table"><table>
+  <tr><th>Mobil</th><th>Pelanggan</th><th>Telepon</th><th>Mulai</th><th>Hari</th><th>Total</th><th>Status</th><th>Aksi</th></tr>
+  {% for r in rentals %}
+  <tr>
+    <td>{{ r.brand }} {{ r.model }}<br><small>{{ r.plate }}</small></td>
+    <td>{{ r.customer_name }}</td><td>{{ r.customer_phone }}</td>
+    <td>{{ r.start_date }}</td><td>{{ r.days }}</td><td>{{ r.total|rupiah }}</td>
+    <td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
+    <td>
+      {% set endpoint = 'rental_return' if r.status == 'aktif' else 'rental_delete' %}
+      <form method="post" action="{{ url_for(endpoint, rental_id=r.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button {% if r.status != 'aktif' %}class="danger"{% endif %}>{{ 'Kembalikan' if r.status == 'aktif' else 'Hapus' }}</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8">Belum ada transaksi.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

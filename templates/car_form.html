@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ 'Ubah' if car else 'Tambah' }} Mobil</h1>
+<form method="post" class="card narrow">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Nomor polisi <input name="plate" value="{{ form['plate'] }}" maxlength="15" required></label>
+  <label>Merek <input name="brand" value="{{ form['brand'] }}" maxlength="60" required></label>
+  <label>Model <input name="model" value="{{ form['model'] }}" maxlength="60" required></label>
+  <label>Tahun <input name="year" type="number" value="{{ form['year'] }}" min="1990" required></label>
+  <label>Tarif per hari (Rp) <input name="daily_rate" type="number" value="{{ form['daily_rate'] }}" min="1" required></label>
+  {% if car and car.status != 'disewa' %}
+  <label>Status
+    <select name="status">
+      {% for s in ['tersedia', 'servis'] %}<option {% if s == car.status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <button>Simpan</button>
+  <a href="{{ url_for('cars') }}">Batal</a>
+</form>
+{% endblock %}
